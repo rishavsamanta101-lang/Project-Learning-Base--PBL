@@ -1,0 +1,55 @@
+print("===============================================")
+print("\tSTUDENT GRADE MANAGEMENT SYSTEM")
+print("===============================================")
+
+choice = "y"
+
+while choice == "y" or choice == "Y":
+
+    name = input("\nEnter Student Name: ")
+    roll = input("Enter Roll Number: ")
+    
+    print("\nEnter All Marks between (0-100)")
+    english = float(input("Enter English Marks: "))
+    math = float(input("Enter Mathematics Marks: "))
+    dbms = float(input("Enter dbms Marks: "))
+    python = float(input("Enter python Marks: "))
+    dsa = float(input("Enter dsa Marks: "))
+
+    if english > 0 and english < 100 and math > 0 and math < 100 and dbms > 0 and dbms < 100 and python > 0 and python < 100 and dsa > 0 and dsa < 100:
+        total = english + math + dbms + python + dsa
+        average = total / 5
+
+        if average >= 90:
+            grade = "A+"
+        elif average >= 80:
+            grade = "A"
+        elif average >= 70:
+            grade = "B"
+        elif average >= 60:
+            grade = "C"
+        elif average >= 50:
+            grade = "D"
+        else:
+            grade = "F"
+
+        if average >= 40:
+            result = "PASS"
+        else:
+            result = "FAIL"
+
+        print("\n")
+        print("\tSTUDENT REPORT")
+        print("_____________")
+        print("Student Name :", name)
+        print("Roll Number  :", roll)
+        print("Total Marks  :", total,"/500")
+        print("Average      :", average)
+        print("Grade        :", grade)
+        print("Result       :", result)
+        print("_____________")
+    else:
+        print("Invalid value of Marks!")
+        break
+
+    choice = input("\nDo you want to enter another student? (y/n): ")
